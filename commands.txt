@@ -1,0 +1,234 @@
+
+# UI build (Tailwind + DaisyUI)
+# 1) Install Node 18+ and run once:
+#    npm i
+# 2) Development (watch):
+#    npx tailwindcss -i ./static/css/tailwind.css -o ./static/build/tailwind.css --watch
+#    or
+#    npm run dev:css
+# 3) Production build:
+#    npm run build:css
+# 4) Django will serve built file at: static/build/tailwind.css (included in templates/base.html)
+
+pip install -r requirements.txt
+pip install -r requirements-dev.txt
+playwright install chromium
+python run.py
+
+streamlit run app.py
+
+
+
+pip install -r requirements.txt
+python -m streamlit run main.py
+
+
+
+django_env\Scripts\activate
+cd django_contact_manager
+pip install -r requirements.txt
+
+
+python manage.py showmigrations
+
+
+python manage.py createsuperuser
+
+pytest --create-db -v > testresult.txt
+pytest tests/ -v > testresult.txt
+
+
+python manage.py makemigrations
+python manage.py migrate
+python manage.py runserver
+
+# Run ALL Tests in Codebase
+pytest tests/ -v
+pytest tests/ --cov=apps --cov=services --cov-report=html
+
+# Run All Unit Tests
+pytest tests/unit/ -v
+
+# Run All Integration Tests
+pytest tests/integration/ -v
+
+# Run Contact Performance Tests
+pytest tests/unit/contacts/test_contact_list_performance.py -v
+pytest tests/integration/test_contact_flows.py -v
+
+# Run All Contact Tests
+pytest tests/unit/contacts/ tests/integration/test_contact_flows.py -v
+
+# Run Tests by App
+pytest tests/unit/accounts/ -v
+pytest tests/unit/core/ -v
+pytest tests/unit/imports/ -v
+pytest tests/unit/exports/ -v
+pytest tests/unit/analytics/ -v
+pytest tests/unit/jobs/ -v
+pytest tests/unit/settings/ -v
+pytest tests/unit/services/ -v
+
+# Run with Coverage
+pytest tests/ --cov=apps --cov=services --cov-report=html
+pytest tests/unit/contacts/ --cov=apps.contacts --cov-report=html
+
+celery -A config worker -l info
+
+cd D:\durgas\appointment360-main\django
+venv\Scripts\activate
+pip install --upgrade pip setuptools wheel
+pip cache purge
+pip install -r requirements-no-postgres.txt
+
+
+python manage.py createsuperuser
+
+
+
+plink -i D:\durgas\Linkedin-main\keys\koushik.ppk ubuntu@52.66.203.234
+
+
+puttygen D:\durgas\Linkedin-main\keys\koushik.ppk -O private-openssh -o D:\durgas\Linkedin-main\keys\koushik.pem
+
+ssh -i "D:\durgas\Linkedin-main\keys\koushikpem" -o IdentitiesOnly=yes ubuntu@52.66.203.234
+
+
+venv\Scripts\activate
+python manage.py migrate
+python manage.py makemigrations 
+python manage.py runserver
+
+
+docker-compose up --build
+
+# Navigate to project
+cd d:\durgas\appointment360-main
+
+# Run all fast tests (recommended first)
+pytest test/ -v -m "not slow"
+
+# Or run specific test file
+pytest test/test_url_extraction.py -v
+
+# Or run single test to verify
+pytest test/test_url_extraction.py::TestURLCSVProcessorBasics::test_initialization -v
+
+cd test/code_analysis
+
+# Simple analysis
+python analyze_imports.py
+
+# Validation
+python import_validator.py . -s
+
+# Standardization (safe)
+python import_standardizer.py . --dry-run
+
+run.bat
+# Installation Commands
+pip install -r requirements.txt
+python -m streamlit run main.py
+
+python3 -Bc "import pathlib; [p.unlink() for p in pathlib.Path('.').rglob('*.py[co]')]"
+python3 -Bc "import pathlib; [p.rmdir() for p in pathlib.Path('.').rglob('__pycache__')]"
+
+# Run the main application
+streamlit run app.py
+
+# Alternative way to run the application
+
+python -m streamlit run app_refactored.py
+
+# Test the database functionality
+python test_database.py
+
+# Test the pagination fixes
+python test_fixes.py
+
+# View the HTML demo (open in browser)
+# Open demo.html in your web browser to see the modern table design
+
+# Additional useful commands
+# Install specific packages if needed
+pip install st-aggrid
+pip install streamlit-option-menu
+pip install plotly
+
+# Check installed packages
+pip list | grep streamlit
+
+
+python manage.py test apps.scrapers.tests.test_ai_scraper -v 2
+
+git init
+git add .
+git commit -m "29-8-2025"
+git remote add origin https://github.com/thekoushikdurgas/cdmmanager.git
+git branch -M main
+git push -u origin main -f
+
+
+git init
+git remote add origin https://github.com/thekoushikdurgas/cdmmanager.git
+git branch -M main
+
+
+
+git add .
+git commit -m "10/7/2025"
+git push -u origin main -f
+
+git config --global user.email "koushik.btech.cse.19@nitap.ac.in"
+git config --global user.name "thekoushikdurgas"
+
+
+At first, @ko.html  properly see the login popup as a class top-level-modal-container and then properly handles the popup to remove it and then In my scraping technique, when you take HTML from a URL, the url website has infinite scrolling, so you scroll to the last and then take the HTML and then you can take jobs And also in HTML, there is a button named "See more jobs", if you find that button, click it so we get more jobs loaded, but again, this button comes after clicking that button, so before scraping jobs, check in HTML if there is any "See more jobs" button, if you find click it and we get more jobs but, not find any button so then scrape it, Learn, understand, and analyse this deeply, and then break your tasks into smaller tasks.
+
+
+update my Database Tables contacts
+Name	Description	Data Type	Format	Nullable	
+id integer	int4		
+full_name character varying	varchar		
+first_name character varying	varchar		
+last_name character varying	varchar		
+title character varying	varchar		
+email character varying	varchar		
+phone character varying	varchar		
+company character varying	varchar		
+industry character varying	varchar		
+company_size character varying	varchar		
+company_address text	text		
+website character varying	varchar		
+employees_count integer	int4		
+annual_revenue integer	int4		
+total_funding integer	int4		
+latest_funding_amount integer	int4		
+seniority character varying	varchar		
+departments text	text		
+keywords text	text		
+technologies text	text		
+email_status character varying	varchar		
+stage character varying	varchar		
+city character varying	varchar		
+state character varying	varchar		
+country character varying	varchar		
+postal_code character varying	varchar		
+company_city character varying	varchar		
+company_state character varying	varchar		
+company_country character varying	varchar		
+company_phone character varying	varchar		
+linkedin character varying	varchar		
+person_linkedin_url character varying	varchar		
+company_linkedin_url character varying	varchar		
+facebook_url character varying	varchar		
+facebook character varying	varchar		
+twitter_url character varying	varchar		
+twitter character varying	varchar		
+notes text	text		
+tags character varying	varchar		
+status character varying	varchar		
+is_active boolean	bool		
+created_at timestamp without time zone	timestamp		
+updated_at timestamp without time zone	timestamp		
+user_id character varying	varchar		

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        .contact-card {
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .required-field::after {
+            content: " *";
+            color: red;
+        }
+        .search-box {
+            max-width: 500px;
+        }
+        .contact-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <!-- Header -->
+        <div class="contact-header">
+            <h1><i class="bi bi-person-lines-fill"></i> Contact Management System</h1>
+            <p class="mb-0">Manage your contacts efficiently</p>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="input-group search-box">
+                    <input type="text" class="form-control" id="searchInput" placeholder="Search contacts...">
+                    <button class="btn btn-primary" onclick="searchContacts()">
+                        <i class="bi bi-search"></i> Search
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-6 text-end">
+                <button class="btn btn-success" onclick="showAddModal()">
+                    <i class="bi bi-plus-circle"></i> Add New Contact
+                </button>
+                <button class="btn btn-secondary" onclick="loadContacts()">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh
+                </button>
+            </div>
+        </div>
+
+        <!-- Contacts List -->
+        <div class="row" id="contactsList">
+            <div class="col-12 text-center">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="Page navigation" id="paginationNav" style="display: none;">
+            <ul class="pagination justify-content-center" id="paginationList">
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Add/Edit Contact Modal -->
+    <div class="modal fade" id="contactModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Add New Contact</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="contactForm">
+                        <input type="hidden" id="contactId" name="id">
+                        
+                        <!-- Personal Information -->
+                        <div class="card mb-3">
+                            <div class="card-header bg-primary text-white">
+                                <h6 class="mb-0"><i class="bi bi-person"></i> Personal Information</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="firstName" class="form-label required-field">First Name</label>
+                                        <input type="text" class="form-control" id="firstName" name="first_name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="lastName" class="form-label required-field">Last Name</label>
+                                        <input type="text" class="form-control" id="lastName" name="last_name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="email" class="form-label required-field">Email</label>
+                                        <input type="email" class="form-control" id="email" name="email" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="phone" class="form-label">Phone</label>
+                                        <input type="text" class="form-control" id="phone" name="phone">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="title" class="form-label">Title</label>
+                                        <input type="text" class="form-control" id="title" name="title">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="seniority" class="form-label">Seniority</label>
+                                        <input type="text" class="form-control" id="seniority" name="seniority">
+                                    </div>
+                                    <div class="col-md-12 mb-3">
+                                        <label for="departments" class="form-label">Departments</label>
+                                        <input type="text" class="form-control" id="departments" name="departments">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Company Information -->
+                        <div class="card mb-3">
+                            <div class="card-header bg-success text-white">
+                                <h6 class="mb-0"><i class="bi bi-building"></i> Company Information</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="company" class="form-label">Company</label>
+                                        <input type="text" class="form-control" id="company" name="company">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="industry" class="form-label">Industry</label>
+                                        <input type="text" class="form-control" id="industry" name="industry">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="companySize" class="form-label">Company Size</label>
+                                        <input type="text" class="form-control" id="companySize" name="company_size">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="website" class="form-label">Website</label>
+                                        <input type="url" class="form-control" id="website" name="website">
+                                    </div>
+                                    <div class="col-md-12 mb-3">
+                                        <label for="companyAddress" class="form-label">Company Address</label>
+                                        <textarea class="form-control" id="companyAddress" name="company_address" rows="2"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Location Information -->
+                        <div class="card mb-3">
+                            <div class="card-header bg-info text-white">
+                                <h6 class="mb-0"><i class="bi bi-geo-alt"></i> Location</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="city" class="form-label">City</label>
+                                        <input type="text" class="form-control" id="city" name="city">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="state" class="form-label">State</label>
+                                        <input type="text" class="form-control" id="state" name="state">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="country" class="form-label">Country</label>
+                                        <input type="text" class="form-control" id="country" name="country">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="postalCode" class="form-label">Postal Code</label>
+                                        <input type="text" class="form-control" id="postalCode" name="postal_code">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Media & Additional Info -->
+                        <div class="card mb-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h6 class="mb-0"><i class="bi bi-link-45deg"></i> Social Media & Additional Info</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="linkedin" class="form-label">LinkedIn</label>
+                                        <input type="url" class="form-control" id="linkedin" name="linkedin">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="personLinkedinUrl" class="form-label">Person LinkedIn URL</label>
+                                        <input type="url" class="form-control" id="personLinkedinUrl" name="person_linkedin_url">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="companyLinkedinUrl" class="form-label">Company LinkedIn URL</label>
+                                        <input type="url" class="form-control" id="companyLinkedinUrl" name="company_linkedin_url">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="twitter" class="form-label">Twitter</label>
+                                        <input type="text" class="form-control" id="twitter" name="twitter">
+                                    </div>
+                                    <div class="col-md-12 mb-3">
+                                        <label for="notes" class="form-label">Notes</label>
+                                        <textarea class="form-control" id="notes" name="notes" rows="3"></textarea>
+                                    </div>
+                                    <div class="col-md-12 mb-3">
+                                        <label for="tags" class="form-label">Tags</label>
+                                        <input type="text" class="form-control" id="tags" name="tags" placeholder="comma-separated tags">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveContact()">
+                        <i class="bi bi-save"></i> Save Contact
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- View Contact Modal -->
+        <div class="modal fade" id="viewModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title">Contact Details</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body" id="viewModalBody">
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" onclick="editFromView()">
+                            <i class="bi bi-pencil"></i> Edit
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentPage = 1;
+        let currentContact = null;
+        let currentSearch = '';
+
+        // Load contacts on page load
+        window.onload = function() {
+            loadContacts();
+            
+            // Allow Enter key to trigger search
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchContacts();
+                }
+            });
+        };
+
+        async function loadContacts(page = 1, searchQuery = '') {
+            currentPage = page;
+            currentSearch = searchQuery;
+            
+            try {
+                let url = '/api/contacts?page=' + page + '&limit=12';
+                if (searchQuery) {
+                    url = '/api/contacts/search?q=' + encodeURIComponent(searchQuery) + '&page=' + page + '&limit=12';
+                }
+                
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayContacts(data.data);
+                    displayPagination(data.total, 12);
+                } else {
+                    showAlert('Error loading contacts: ' + data.error, 'danger');
+                }
+            } catch (error) {
+                showAlert('Error: ' + error.message, 'danger');
+                document.getElementById('contactsList').innerHTML = '<p class="text-danger">Error loading contacts</p>';
+            }
+        }
+
+        function displayContacts(contacts) {
+            const container = document.getElementById('contactsList');
+            
+            if (contacts.length === 0) {
+                container.innerHTML = '<div class="col-12"><div class="alert alert-info">No contacts found. Click "Add New Contact" to create one.</div></div>';
+                return;
+            }
+            
+            let html = '';
+            contacts.forEach(contact => {
+                html += `
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <div class="card contact-card h-100" onclick="viewContact(${contact.id})">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title mb-0">${escapeHtml(contact.full_name)}</h5>
+                                    <span class="badge bg-${contact.is_active ? 'success' : 'secondary'}">${contact.is_active ? 'Active' : 'Inactive'}</span>
+                                </div>
+                                ${contact.title ? `<p class="text-muted mb-2"><i class="bi bi-briefcase"></i> ${escapeHtml(contact.title)}</p>` : ''}
+                                ${contact.company ? `<p class="mb-2"><i class="bi bi-building"></i> ${escapeHtml(contact.company)}</p>` : ''}
+                                <p class="mb-1"><i class="bi bi-envelope"></i> ${escapeHtml(contact.email)}</p>
+                                ${contact.phone ? `<p class="mb-2"><i class="bi bi-telephone"></i> ${escapeHtml(contact.phone)}</p>` : ''}
+                                ${contact.city && contact.country ? `<p class="text-muted mb-0"><i class="bi bi-geo-alt"></i> ${escapeHtml(contact.city)}, ${escapeHtml(contact.country)}</p>` : ''}
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <div class="btn-group w-100" role="group">
+                                    <button class="btn btn-sm btn-primary" onclick="event.stopPropagation(); viewContact(${contact.id})">
+                                        <i class="bi bi-eye"></i> View
+                                    </button>
+                                    <button class="btn btn-sm btn-warning" onclick="event.stopPropagation(); editContact(${contact.id})">
+                                        <i class="bi bi-pencil"></i> Edit
+                                    </button>
+                                    <button class="btn btn-sm btn-danger" onclick="event.stopPropagation(); deleteContact(${contact.id})">
+                                        <i class="bi bi-trash"></i> Delete
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function displayPagination(total, limit) {
+            const totalPages = Math.ceil(total / limit);
+            const paginationNav = document.getElementById('paginationNav');
+            const paginationList = document.getElementById('paginationList');
+            
+            if (totalPages <= 1) {
+                paginationNav.style.display = 'none';
+                return;
+            }
+            
+            paginationNav.style.display = 'block';
+            let html = '';
+            
+            // Previous button
+            html += `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+                <a class="page-link" href="#" onclick="loadContacts(${currentPage - 1}, '${currentSearch}'); return false;">Previous</a>
+            </li>`;
+            
+            // Page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 2 && i <= currentPage + 2)) {
+                    html += `<li class="page-item ${i === currentPage ? 'active' : ''}">
+                        <a class="page-link" href="#" onclick="loadContacts(${i}, '${currentSearch}'); return false;">${i}</a>
+                    </li>`;
+                } else if (i === currentPage - 3 || i === currentPage + 3) {
+                    html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+                }
+            }
+            
+            // Next button
+            html += `<li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+                <a class="page-link" href="#" onclick="loadContacts(${currentPage + 1}, '${currentSearch}'); return false;">Next</a>
+            </li>`;
+            
+            paginationList.innerHTML = html;
+        }
+
+        async function viewContact(id) {
+            try {
+                const response = await fetch(`/api/contacts/${id}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentContact = data.data;
+                    displayContactDetails(data.data);
+                    const modal = new bootstrap.Modal(document.getElementById('viewModal'));
+                    modal.show();
+                } else {
+                    showAlert('Error loading contact', 'danger');
+                }
+            } catch (error) {
+                showAlert('Error: ' + error.message, 'danger');
+            }
+        }
+
+        function displayContactDetails(contact) {
+            const body = document.getElementById('viewModalBody');
+            body.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <strong><i class="bi bi-person"></i> Full Name:</strong><br>
+                        ${escapeHtml(contact.full_name)}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong><i class="bi bi-envelope"></i> Email:</strong><br>
+                        ${escapeHtml(contact.email)}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong><i class="bi bi-phone"></i> Phone:</strong><br>
+                        ${contact.phone || '<span class="text-muted">Not provided</span>'}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong><i class="bi bi-briefcase"></i> Title:</strong><br>
+                        ${contact.title || '<span class="text-muted">Not provided</span>'}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong><i class="bi bi-building"></i> Company:</strong><br>
+                        ${contact.company || '<span class="text-muted">Not provided</span>'}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong><i class="bi bi-industry"></i> Industry:</strong><br>
+                        ${contact.industry || '<span class="text-muted">Not provided</span>'}
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <strong><i class="bi bi-geo-alt"></i> Location:</strong><br>
+                        ${contact.city || ''} ${contact.state ? contact.state + ', ' : ''}${contact.country || ''} ${contact.postal_code || ''}
+                        ${!contact.city && !contact.state && !contact.country ? '<span class="text-muted">Not provided</span>' : ''}
+                    </div>
+                    ${contact.notes ? `<div class="col-md-12 mb-3">
+                        <strong><i class="bi bi-sticky"></i> Notes:</strong><br>
+                        ${escapeHtml(contact.notes)}
+                    </div>` : ''}
+                    ${contact.tags ? `<div class="col-md-12 mb-3">
+                        <strong><i class="bi bi-tags"></i> Tags:</strong><br>
+                        ${escapeHtml(contact.tags)}
+                    </div>` : ''}
+                    <div class="col-md-6 mb-3">
+                        <strong><i class="bi bi-calendar"></i> Created:</strong><br>
+                        ${new Date(contact.created_at).toLocaleString()}
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong><i class="bi bi-info-circle"></i> Status:</strong><br>
+                        <span class="badge bg-${contact.is_active ? 'success' : 'secondary'}">${contact.is_active ? 'Active' : 'Inactive'}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function editContact(id) {
+            try {
+                const response = await fetch(`/api/contacts/${id}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentContact = data.data;
+                    populateForm(data.data);
+                    document.getElementById('modalTitle').textContent = 'Edit Contact';
+                    const modal = new bootstrap.Modal(document.getElementById('contactModal'));
+                    modal.show();
+                } else {
+                    showAlert('Error loading contact', 'danger');
+                }
+            } catch (error) {
+                showAlert('Error: ' + error.message, 'danger');
+            }
+        }
+
+        function editFromView() {
+            bootstrap.Modal.getInstance(document.getElementById('viewModal')).hide();
+            setTimeout(() => editContact(currentContact.id), 300);
+        }
+
+        function showAddModal() {
+            currentContact = null;
+            document.getElementById('contactForm').reset();
+            document.getElementById('contactId').value = '';
+            document.getElementById('modalTitle').textContent = 'Add New Contact';
+            const modal = new bootstrap.Modal(document.getElementById('contactModal'));
+            modal.show();
+        }
+
+        function populateForm(contact) {
+            document.getElementById('contactId').value = contact.id;
+            document.getElementById('firstName').value = contact.first_name || '';
+            document.getElementById('lastName').value = contact.last_name || '';
+            document.getElementById('email').value = contact.email || '';
+            document.getElementById('phone').value = contact.phone || '';
+            document.getElementById('title').value = contact.title || '';
+            document.getElementById('seniority').value = contact.seniority || '';
+            document.getElementById('departments').value = contact.departments || '';
+            document.getElementById('company').value = contact.company || '';
+            document.getElementById('industry').value = contact.industry || '';
+            document.getElementById('companySize').value = contact.company_size || '';
+            document.getElementById('website').value = contact.website || '';
+            document.getElementById('companyAddress').value = contact.company_address || '';
+            document.getElementById('city').value = contact.city || '';
+            document.getElementById('state').value = contact.state || '';
+            document.getElementById('country').value = contact.country || '';
+            document.getElementById('postalCode').value = contact.postal_code || '';
+            document.getElementById('linkedin').value = contact.linkedin || '';
+            document.getElementById('personLinkedinUrl').value = contact.person_linkedin_url || '';
+            document.getElementById('companyLinkedinUrl').value = contact.company_linkedin_url || '';
+            document.getElementById('twitter').value = contact.twitter || '';
+            document.getElementById('notes').value = contact.notes || '';
+            document.getElementById('tags').value = contact.tags || '';
+        }
+
+        async function saveContact() {
+            const form = document.getElementById('contactForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const formData = new FormData(form);
+            const contactData = {};
+            formData.forEach((value, key) => {
+                if (value.trim() !== '') {
+                    contactData[key] = value.trim();
+                }
+            });
+
+            try {
+                let response;
+                if (contactData.id) {
+                    // Update existing contact
+                    response = await fetch(`/api/contacts/${contactData.id}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(contactData)
+                    });
+                } else {
+                    // Create new contact
+                    delete contactData.id;
+                    response = await fetch('/api/contacts', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(contactData)
+                    });
+                }
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    bootstrap.Modal.getInstance(document.getElementById('contactModal')).hide();
+                    showAlert('Contact saved successfully!', 'success');
+                    loadContacts(currentPage, currentSearch);
+                } else {
+                    showAlert('Error: ' + data.error, 'danger');
+                }
+            } catch (error) {
+                showAlert('Error: ' + error.message, 'danger');
+            }
+        }
+
+        async function deleteContact(id) {
+            if (!confirm('Are you sure you want to delete this contact?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/contacts/${id}`, {
+                    method: 'DELETE'
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert('Contact deleted successfully!', 'success');
+                    loadContacts(currentPage, currentSearch);
+                } else {
+                    showAlert('Error: ' + data.error, 'danger');
+                }
+            } catch (error) {
+                showAlert('Error: ' + error.message, 'danger');
+            }
+        }
+
+        function searchContacts() {
+            const query = document.getElementById('searchInput').value.trim();
+            loadContacts(1, query);
+        }
+
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
+
